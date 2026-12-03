@@ -88,7 +88,7 @@ public partial class ScriptEngine<TLogType> : IScriptEngine, IScriptSite<TLogTyp
     private CancellationTokenSource _cancel = new();
 
     /// <inheritdoc />
-    public CancellationToken Cancellation => _cancel.Token;
+    public virtual CancellationToken Cancellation => _cancel.Token;
 
     /// <inheritdoc />
     IScript? IScriptSite.CurrentScript => CurrentScript;
