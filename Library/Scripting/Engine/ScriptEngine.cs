@@ -401,6 +401,15 @@ public partial class ScriptEngine<TLogType> : IScriptEngine, IScriptSite<TLogTyp
     /// </summary>
     protected virtual Task OnEngineIdleAsync(IScriptInstance script) => Task.CompletedTask;
 
+    /// <summary>
+    /// Discards the scoped dependency injection.
+    /// </summary>
+    protected virtual void OnDestroyScope()
+    {
+        using (_activeScope)
+            _activeScope = null;
+    }
+
     /// <inheritdoc/>
     public async Task<object?> FinishScriptAndGetResultAsync(string jobId, bool keepActive = false)
     {
@@ -422,7 +431,7 @@ public partial class ScriptEngine<TLogType> : IScriptEngine, IScriptSite<TLogTyp
                 await OnEngineIdleAsync(script);
 
                 /* Reset active script - result can only be requested once. */
-                using (_activeScope) _activeScope = null;
+                OnDestroyScope();
 
                 _active = null;
 
